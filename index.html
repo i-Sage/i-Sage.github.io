@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name — Electrical & Electronics Engineer</title>
+<meta name="description" content="Portfolio of electrical and electronics engineering projects, simulations, and PCB designs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ============================================
+     TOKENS
+     ============================================ */
+  :root{
+    --board-bg:      #0c1a26;   /* PCB substrate, dark teal-navy */
+    --board-bg-2:    #0f2031;   /* slightly lighter panel */
+    --silkscreen:    #e9eef2;   /* off-white ink */
+    --silkscreen-dim:#9fb0bd;   /* muted ink / secondary text */
+    --copper:        #d98a3d;   /* copper trace / primary accent */
+    --copper-bright: #f0a857;
+    --signal-green:  #5fe0a0;   /* active / status accent */
+    --solder-line:   rgba(233,238,242,0.10);
+    --solder-line-2: rgba(233,238,242,0.18);
+
+    --font-display: 'Archivo Expanded', sans-serif;
+    --font-body:    'IBM Plex Sans', sans-serif;
+    --font-mono:    'IBM Plex Mono', monospace;
+
+    --maxw: 1100px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--board-bg);
+    color: var(--silkscreen);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* faint grid like graph/etch pattern on the board */
+  body{
+    background-image:
+      linear-gradient(var(--solder-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--solder-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  a{ color: var(--copper-bright); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--signal-green);
+    outline-offset: 3px;
+  }
+
+  h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
+  .mono{ font-family: var(--font-mono); }
+
+  .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  section{ position: relative; padding: 96px 0; }
+  section + section{ border-top: 1px solid var(--solder-line); }
+
+  /* ============================================
+     REFERENCE DESIGNATOR RAIL
+     Each section is "labeled" like a component on
+     a schematic (U1, U2, U3...) — same convention
+     engineers use to ID parts on a board.
+     ============================================ */
+  .designator{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom: 40px;
+  }
+  .designator .pad{
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--copper);
+    box-shadow: 0 0 0 3px rgba(217,138,61,0.18);
+    flex-shrink:0;
+  }
+  .designator .tag{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--copper-bright);
+    text-transform: uppercase;
+  }
+  .designator .line{
+    flex:1;
+    height:1px;
+    background: var(--solder-line-2);
+  }
+
+  /* ============================================
+     NAV
+     ============================================ */
+  header.topnav{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(12,26,38,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--solder-line-2);
+  }
+  .topnav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .topnav .brand{
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--silkscreen);
+    letter-spacing: 0.06em;
+  }
+  .topnav .brand .dot{ color: var(--signal-green); }
+  .topnav nav{ display:flex; gap: 28px; }
+  .topnav nav a{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--silkscreen-dim);
+  }
+  .topnav nav a:hover{ color: var(--copper-bright); text-decoration:none; }
+  .navtoggle{ display:none; }
+
+  @media (max-width: 700px){
+    .topnav nav{ display:none; }
+  }
+
+  /* ============================================
+     HERO
+     ============================================ */
+  .hero{
+    padding-top: 110px;
+    padding-bottom: 110px;
+    overflow: hidden;
+  }
+  .hero .eyebrow{
+    font-family: var(--font-mono);
+    color: var(--signal-green);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero h1{
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1.04;
+    color: var(--silkscreen);
+  }
+  .hero h1 .accent{ color: var(--copper); }
+  .hero p.tagline{
+    margin-top: 22px;
+    max-width: 560px;
+    font-size: 1.08rem;
+    color: var(--silkscreen-dim);
+  }
+  .hero .cta-row{
+    margin-top: 36px;
+    display:flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    padding: 13px 22px;
+    border-radius: 3px;
+    border: 1px solid var(--solder-line-2);
+    transition: border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .btn:hover{ text-decoration:none; transform: translateY(-1px); }
+  .btn-primary{
+    background: var(--copper);
+    border-color: var(--copper);
+    color: #19120a;
+    font-weight: 600;
+  }
+  .btn-primary:hover{ background: var(--copper-bright); border-color: var(--copper-bright); }
+  .btn-ghost{ color: var(--silkscreen); }
+  .btn-ghost:hover{ border-color: var(--copper); color: var(--copper-bright); }
+
+  /* schematic trace illustration in hero */
+  .trace-art{
+    margin-top: 64px;
+    width: 100%;
+    height: auto;
+    display:block;
+  }
+  .trace-art path{ stroke: var(--solder-line-2); }
+  .trace-art .live{ stroke: var(--copper); }
+  .trace-art circle{ fill: var(--board-bg); stroke: var(--copper); stroke-width: 2; }
+  .trace-art .live-dot{ fill: var(--copper); }
+
+  /* ============================================
+     ABOUT
+     ============================================ */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+  }
+  .about-grid p{ color: var(--silkscreen-dim); font-size: 1.02rem; }
+  .about-grid p + p{ margin-top: 16px; }
+  .specs{
+    border: 1px solid var(--solder-line-2);
+    border-radius: 4px;
+    padding: 22px 24px;
+    background: var(--board-bg-2);
+  }
+  .specs .row{
+    display:flex; justify-content:space-between; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--solder-line);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .specs .row:last-child{ border-bottom:none; }
+  .specs .row span:first-child{ color: var(--silkscreen-dim); }
+  .specs .row span:last-child{ color: var(--silkscreen); text-align:right; }
+
+  @media (max-width: 800px){
+    .about-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ============================================
+     SKILLS — Bill of Materials table
+     ============================================ */
+  .bom{
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+  }
+  .bom thead th{
+    text-align:left;
+    padding: 10px 14px;
+    color: var(--copper-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 11.5px;
+    border-bottom: 1px solid var(--solder-line-2);
+  }
+  .bom tbody td{
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--solder-line);
+    color: var(--silkscreen-dim);
+    vertical-align: top;
+  }
+  .bom tbody tr:hover td{ background: rgba(217,138,61,0.05); }
+  .bom td.desig{ color: var(--signal-green); white-space: nowrap; }
+  .bom td.comp{ color: var(--silkscreen); font-weight: 500; }
+  .bom-scroll{ overflow-x: auto; border: 1px solid var(--solder-line-2); border-radius: 4px; }
+
+  /* ============================================
+     PROJECTS
+     ============================================ */
+  .proj-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+  @media (max-width: 800px){ .proj-grid{ grid-template-columns: 1fr; } }
+
+  .card{
+    position:relative;
+    border: 1px solid var(--solder-line-2);
+    border-radius: 4px;
+    background: var(--board-bg-2);
+    padding: 26px;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .card:hover{ border-color: var(--copper); transform: translateY(-2px); }
+  /* corner pads, like mounting holes on a PCB module */
+  .card::before, .card::after{
+    content:"";
+    position:absolute;
+    width:7px; height:7px;
+    border-radius:50%;
+    background: var(--solder-line-2);
+  }
+  .card::before{ top:10px; left:10px; }
+  .card::after{ bottom:10px; right:10px; }
+
+  .card .card-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .card h3{ font-size: 1.18rem; color: var(--silkscreen); }
+  .card .status{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--signal-green);
+    border: 1px solid rgba(95,224,160,0.35);
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .card p.desc{ color: var(--silkscreen-dim); font-size: 0.96rem; margin: 0 0 16px; }
+  .tagrow{ display:flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tagrow span{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--copper-bright);
+    border: 1px solid rgba(217,138,61,0.35);
+    border-radius: 3px;
+    padding: 3px 8px;
+  }
+  .card .links{ display:flex; gap: 18px; font-family: var(--font-mono); font-size: 12.5px; }
+  .card .links a::before{ content: "→ "; color: var(--copper); }
+
+  /* ============================================
+     EDUCATION
+     ============================================ */
+  .edu-item{
+    display:flex; justify-content:space-between; gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--solder-line);
+  }
+  .edu-item:last-child{ border-bottom:none; }
+  .edu-item h3{ font-size: 1.05rem; color: var(--silkscreen); }
+  .edu-item .school{ color: var(--silkscreen-dim); font-size: 0.95rem; margin-top: 4px; }
+  .edu-item .when{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--silkscreen-dim);
+    white-space: nowrap;
+    padding-top: 4px;
+  }
+  @media (max-width: 600px){
+    .edu-item{ flex-direction: column; gap: 6px; }
+  }
+
+  /* ============================================
+     CONTACT
+     ============================================ */
+  .contact-box{
+    border: 1px solid var(--solder-line-2);
+    border-radius: 6px;
+    background: var(--board-bg-2);
+    padding: 48px;
+    text-align:center;
+  }
+  .contact-box h2{ font-size: 1.9rem; color: var(--silkscreen); }
+  .contact-box p{ color: var(--silkscreen-dim); margin: 14px 0 30px; }
+  .contact-links{ display:flex; gap: 16px; justify-content:center; flex-wrap: wrap; }
+
+  @media (max-width: 600px){
+    .contact-box{ padding: 32px 20px; }
+  }
+
+  footer{
+    padding: 32px 0 48px;
+    text-align:center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--silkscreen-dim);
+  }
+  footer .pulse{ color: var(--signal-green); }
+
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <div class="brand">YOUR_NAME<span class="dot">.</span>EE</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">// open to internships — summer 2026</div>
+    <h1>Your Name<br><span class="accent">Electrical &amp; Electronics<br>Engineer.</span></h1>
+    <p class="tagline">
+      I design, simulate, and build circuits — from analog front-ends to embedded
+      control systems. This page collects the projects, simulations, and PCB
+      layouts I've worked on, with the source behind each one.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+      <a class="btn btn-ghost" href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+
+    <!-- decorative schematic trace, purely visual -->
+    <svg class="trace-art" viewBox="0 0 1000 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0 55 H180" stroke-width="2"/>
+      <path class="live" d="M180 55 H260" stroke-width="2"/>
+      <circle cx="180" cy="55" r="5"/>
+      <path d="M260 55 V20 H400" stroke-width="2"/>
+      <circle cx="400" cy="20" r="5"/>
+      <path class="live" d="M400 20 H520" stroke-width="2"/>
+      <circle class="live-dot" cx="520" cy="20" r="5"/>
+      <path d="M260 55 V90 H420" stroke-width="2"/>
+      <circle cx="420" cy="90" r="5"/>
+      <path d="M420 90 H700" stroke-width="2"/>
+      <path d="M700 90 V55 H820" stroke-width="2"/>
+      <circle cx="700" cy="90" r="5"/>
+      <circle cx="820" cy="55" r="5"/>
+      <path class="live" d="M820 55 H1000" stroke-width="2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================
+     ABOUT
+     ============================================ -->
+<section id="about">
+  <div class="wrap">
+    <div class="designator">
+      <div class="pad"></div>
+      <span class="tag">U1 — About</span>
+      <div class="line"></div>
+    </div>
+
+    <div class="about-grid">
+      <div>
+        <p>
+          I'm a final-year electrical and electronics engineering student with a focus
+          on [analog circuit design / power electronics / embedded systems — edit this].
+          I like taking a problem from a schematic to a working, measured prototype,
+          and I document the simulation and test data behind every build.
+        </p>
+        <p>
+          Outside of coursework, I work on personal projects involving [PCB design,
+          microcontroller firmware, SPICE simulation — edit this]. I'm currently
+          looking for an internship where I can contribute to real hardware
+          development and keep learning from engineers further along than me.
+        </p>
+      </div>
+      <div class="specs">
+        <div class="row"><span>Location</span><span>City, Country</span></div>
+        <div class="row"><span>Focus</span><span>Analog / Power / Embedded</span></div>
+        <div class="row"><span>Status</span><span>Seeking internship</span></div>
+        <div class="row"><span>Tools</span><span>LTspice · Altium · MATLAB</span></div>
+        <div class="row"><span>Languages</span><span>C · Python · VHDL</span></div>
+        <div class="row"><span>Email</span><span>you@email.com</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SKILLS — BOM
+     ============================================ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="designator">
+      <div class="pad"></div>
+      <span class="tag">U2 — Skills</span>
+      <div class="line"></div>
+    </div>
+
+    <div class="bom-scroll">
+      <table class="bom">
+        <thead>
+          <tr><th>Desig.</th><th>Category</th><th>Skill / Tool</th><th>Proficiency</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="desig">R1</td><td class="comp">Circuit Simulation</td><td>LTspice, PSpice, Multisim</td><td>Proficient</td></tr>
+          <tr><td class="desig">R2</td><td class="comp">PCB Design</td><td>Altium Designer / KiCad</td><td>Proficient</td></tr>
+          <tr><td class="desig">R3</td><td class="comp">Embedded Systems</td><td>C, Arduino, STM32</td><td>Proficient</td></tr>
+          <tr><td class="desig">R4</td><td class="comp">Programming</td><td>Python, MATLAB</td><td>Proficient</td></tr>
+          <tr><td class="desig">R5</td><td class="comp">Digital Logic</td><td>VHDL / Verilog, FPGA</td><td>Familiar</td></tr>
+          <tr><td class="desig">R6</td><td class="comp">Power Electronics</td><td>Converters, motor drives</td><td>Familiar</td></tr>
+          <tr><td class="desig">R7</td><td class="comp">Lab Equipment</td><td>Oscilloscope, function gen., DMM</td><td>Proficient</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PROJECTS
+     ============================================ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="designator">
+      <div class="pad"></div>
+      <span class="tag">U3 — Projects</span>
+      <div class="line"></div>
+    </div>
+
+    <div class="proj-grid">
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Project Title One</h3>
+          <span class="status">Built &amp; tested</span>
+        </div>
+        <p class="desc">
+          One or two sentences on what this is, what problem it solves, and
+          what makes it interesting — e.g. a switched-mode power supply
+          designed and validated against simulation.
+        </p>
+        <div class="tagrow"><span>LTspice</span><span>Altium</span><span>Power Electronics</span></div>
+        <div class="links">
+          <a href="https://github.com/yourusername/project-one" target="_blank" rel="noopener">Repo</a>
+          <a href="#" target="_blank" rel="noopener">Write-up</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Project Title Two</h3>
+          <span class="status">In progress</span>
+        </div>
+        <p class="desc">
+          Short description — e.g. an STM32-based sensor node with custom PCB,
+          firmware in C, and a Python script for logging and plotting data.
+        </p>
+        <div class="tagrow"><span>STM32</span><span>C</span><span>KiCad</span></div>
+        <div class="links">
+          <a href="https://github.com/yourusername/project-two" target="_blank" rel="noopener">Repo</a>
+          <a href="#" target="_blank" rel="noopener">Write-up</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Project Title Three</h3>
+          <span class="status">Simulation</span>
+        </div>
+        <p class="desc">
+          Short description — e.g. a MATLAB/Simulink model of a three-phase
+          motor controller, with simulated step response and tuning notes.
+        </p>
+        <div class="tagrow"><span>MATLAB</span><span>Simulink</span><span>Control Systems</span></div>
+        <div class="links">
+          <a href="https://github.com/yourusername/project-three" target="_blank" rel="noopener">Repo</a>
+          <a href="#" target="_blank" rel="noopener">Write-up</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Project Title Four</h3>
+          <span class="status">Built &amp; tested</span>
+        </div>
+        <p class="desc">
+          Short description — e.g. a digital logic project on FPGA, with
+          Verilog source, testbenches, and a short demo video.
+        </p>
+        <div class="tagrow"><span>Verilog</span><span>FPGA</span><span>Digital Design</span></div>
+        <div class="links">
+          <a href="https://github.com/yourusername/project-four" target="_blank" rel="noopener">Repo</a>
+          <a href="#" target="_blank" rel="noopener">Write-up</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     EDUCATION
+     ============================================ -->
+<section id="education">
+  <div class="wrap">
+    <div class="designator">
+      <div class="pad"></div>
+      <span class="tag">U4 — Education</span>
+      <div class="line"></div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <h3>B.Sc. Electrical &amp; Electronics Engineering</h3>
+        <div class="school">Your University Name</div>
+      </div>
+      <div class="when">2022 — 2026</div>
+    </div>
+
+    <div class="edu-item">
+      <div>
+        <h3>Relevant coursework</h3>
+        <div class="school">Circuit Analysis · Power Systems · Embedded Systems · Control Theory · Signal Processing</div>
+      </div>
+      <div class="when">—</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CONTACT
+     ============================================ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="designator">
+      <div class="pad"></div>
+      <span class="tag">U5 — Contact</span>
+      <div class="line"></div>
+    </div>
+
+    <div class="contact-box">
+      <h2>Let's talk.</h2>
+      <p>Looking for an EE/EEE intern? I'd like to hear about it.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:you@email.com">Email Me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="pulse">●</span> built &amp; deployed on GitHub Pages — last updated June 2026
+</footer>
+
+</body>
+</html>
