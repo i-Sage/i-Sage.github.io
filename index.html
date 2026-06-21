@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-
+ 
   /* ============================================
      TOKENS
      ============================================ */
@@ -23,21 +23,21 @@
     --signal-green:  #5fe0a0;   /* active / status accent */
     --solder-line:   rgba(233,238,242,0.10);
     --solder-line-2: rgba(233,238,242,0.18);
-
+ 
     --font-display: 'Archivo Expanded', sans-serif;
     --font-body:    'IBM Plex Sans', sans-serif;
     --font-mono:    'IBM Plex Mono', monospace;
-
+ 
     --maxw: 1100px;
   }
-
+ 
   *{ box-sizing: border-box; }
   html{ scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior: auto; }
     *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   }
-
+ 
   body{
     margin:0;
     background: var(--board-bg);
@@ -46,7 +46,7 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
-
+ 
   /* faint grid like graph/etch pattern on the board */
   body{
     background-image:
@@ -54,22 +54,22 @@
       linear-gradient(90deg, var(--solder-line) 1px, transparent 1px);
     background-size: 32px 32px;
   }
-
+ 
   a{ color: var(--copper-bright); text-decoration: none; }
   a:hover{ text-decoration: underline; }
   a:focus-visible, button:focus-visible{
     outline: 2px solid var(--signal-green);
     outline-offset: 3px;
   }
-
+ 
   h1,h2,h3{ font-family: var(--font-display); margin: 0; letter-spacing: 0.01em; }
   .mono{ font-family: var(--font-mono); }
-
+ 
   .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-
+ 
   section{ position: relative; padding: 96px 0; }
   section + section{ border-top: 1px solid var(--solder-line); }
-
+ 
   /* ============================================
      REFERENCE DESIGNATOR RAIL
      Each section is "labeled" like a component on
@@ -101,7 +101,7 @@
     height:1px;
     background: var(--solder-line-2);
   }
-
+ 
   /* ============================================
      NAV
      ============================================ */
@@ -132,11 +132,11 @@
   }
   .topnav nav a:hover{ color: var(--copper-bright); text-decoration:none; }
   .navtoggle{ display:none; }
-
+ 
   @media (max-width: 700px){
     .topnav nav{ display:none; }
   }
-
+ 
   /* ============================================
      HERO
      ============================================ */
@@ -189,7 +189,7 @@
   .btn-primary:hover{ background: var(--copper-bright); border-color: var(--copper-bright); }
   .btn-ghost{ color: var(--silkscreen); }
   .btn-ghost:hover{ border-color: var(--copper); color: var(--copper-bright); }
-
+ 
   /* schematic trace illustration in hero */
   .trace-art{
     margin-top: 64px;
@@ -201,7 +201,96 @@
   .trace-art .live{ stroke: var(--copper); }
   .trace-art circle{ fill: var(--board-bg); stroke: var(--copper); stroke-width: 2; }
   .trace-art .live-dot{ fill: var(--copper); }
-
+ 
+  /* ============================================
+     GALLERY
+     ============================================ */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 800px){
+    .gallery-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px){
+    .gallery-grid{ grid-template-columns: 1fr; }
+  }
+ 
+  .shot{
+    position:relative;
+    border: 1px solid var(--solder-line-2);
+    border-radius: 4px;
+    background: var(--board-bg-2);
+    overflow:hidden;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .shot:hover{ border-color: var(--copper); transform: translateY(-2px); }
+  .shot::before, .shot::after{
+    content:"";
+    position:absolute;
+    width:7px; height:7px;
+    border-radius:50%;
+    background: var(--solder-line-2);
+    z-index:2;
+  }
+  .shot::before{ top:10px; left:10px; }
+  .shot::after{ bottom:10px; right:10px; }
+ 
+  .shot .frame{
+    aspect-ratio: 4 / 3;
+    width:100%;
+    display:block;
+    position:relative;
+  }
+  .shot img{
+    width:100%; height:100%;
+    object-fit: cover;
+    display:block;
+  }
+  /* shown when an image fails to load, i.e. before you've added the real file */
+  .shot.img-missing img{ display:none; }
+  .shot .placeholder{
+    display:none;
+    width:100%; height:100%;
+    align-items:center; justify-content:center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    text-align:center;
+    background:
+      repeating-linear-gradient(135deg, var(--solder-line) 0 2px, transparent 2px 14px);
+  }
+  .shot.img-missing .placeholder{ display:flex; }
+  .shot .placeholder .icon{
+    width: 26px; height:26px;
+    border: 1.5px solid var(--copper);
+    border-radius: 4px;
+    position:relative;
+    opacity:0.8;
+  }
+  .shot .placeholder .icon::before{
+    content:"";
+    position:absolute;
+    left:5px; top:5px; right:5px; bottom:5px;
+    border-bottom: 1.5px solid var(--copper);
+    border-right: 1.5px solid var(--copper);
+  }
+  .shot .placeholder .path{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--silkscreen-dim);
+    word-break: break-all;
+  }
+  .shot .caption{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--silkscreen-dim);
+    padding: 12px 14px;
+    border-top: 1px solid var(--solder-line);
+  }
+  .shot .caption .fig{ color: var(--copper-bright); margin-right: 6px; }
+ 
   /* ============================================
      ABOUT
      ============================================ */
@@ -228,11 +317,11 @@
   .specs .row:last-child{ border-bottom:none; }
   .specs .row span:first-child{ color: var(--silkscreen-dim); }
   .specs .row span:last-child{ color: var(--silkscreen); text-align:right; }
-
+ 
   @media (max-width: 800px){
     .about-grid{ grid-template-columns: 1fr; }
   }
-
+ 
   /* ============================================
      SKILLS — Bill of Materials table
      ============================================ */
@@ -261,7 +350,7 @@
   .bom td.desig{ color: var(--signal-green); white-space: nowrap; }
   .bom td.comp{ color: var(--silkscreen); font-weight: 500; }
   .bom-scroll{ overflow-x: auto; border: 1px solid var(--solder-line-2); border-radius: 4px; }
-
+ 
   /* ============================================
      PROJECTS
      ============================================ */
@@ -271,7 +360,7 @@
     gap: 28px;
   }
   @media (max-width: 800px){ .proj-grid{ grid-template-columns: 1fr; } }
-
+ 
   .card{
     position:relative;
     border: 1px solid var(--solder-line-2);
@@ -291,7 +380,7 @@
   }
   .card::before{ top:10px; left:10px; }
   .card::after{ bottom:10px; right:10px; }
-
+ 
   .card .card-top{
     display:flex; justify-content:space-between; align-items:flex-start;
     gap: 10px; margin-bottom: 14px;
@@ -321,7 +410,7 @@
   }
   .card .links{ display:flex; gap: 18px; font-family: var(--font-mono); font-size: 12.5px; }
   .card .links a::before{ content: "→ "; color: var(--copper); }
-
+ 
   /* ============================================
      EDUCATION
      ============================================ */
@@ -343,7 +432,7 @@
   @media (max-width: 600px){
     .edu-item{ flex-direction: column; gap: 6px; }
   }
-
+ 
   /* ============================================
      CONTACT
      ============================================ */
@@ -357,11 +446,11 @@
   .contact-box h2{ font-size: 1.9rem; color: var(--silkscreen); }
   .contact-box p{ color: var(--silkscreen-dim); margin: 14px 0 30px; }
   .contact-links{ display:flex; gap: 16px; justify-content:center; flex-wrap: wrap; }
-
+ 
   @media (max-width: 600px){
     .contact-box{ padding: 32px 20px; }
   }
-
+ 
   footer{
     padding: 32px 0 48px;
     text-align:center;
@@ -370,14 +459,14 @@
     color: var(--silkscreen-dim);
   }
   footer .pulse{ color: var(--signal-green); }
-
+ 
 </style>
 </head>
 <body>
 
 <header class="topnav">
   <div class="wrap">
-    <div class="brand">YOUR_NAME<span class="dot">.</span>EE</div>
+    <div class="brand">Osaije Lewis-Igbafen<span class="dot">.</span>EE</div>
     <nav>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
@@ -394,16 +483,16 @@
 <section class="hero">
   <div class="wrap">
     <div class="eyebrow">// open to internships — summer 2026</div>
-    <h1>Your Name<br><span class="accent">Electrical &amp; Electronics<br>Engineer.</span></h1>
+    <h1>Osaije Lewis-Igbafen<br><span class="accent">Power Electronics<br>Engineer.</span></h1>
     <p class="tagline">
-      I design, simulate, and build circuits — from analog front-ends to embedded
+      I design, simulate, and build circuits — from Power Electronics projects to analog front-ends to embedded
       control systems. This page collects the projects, simulations, and PCB
       layouts I've worked on, with the source behind each one.
     </p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#projects">View Projects</a>
       <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">Download Resume</a>
-      <a class="btn btn-ghost" href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/i-Sage" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
 
     <!-- decorative schematic trace, purely visual -->
@@ -426,6 +515,94 @@
   </div>
 </section>
 
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="designator">
+      <div class="pad"></div>
+      <span class="tag">U0 — Bench &amp; Builds &amp; Simulations</span>
+      <div class="line"></div>
+    </div>
+ 
+    <div class="gallery-grid">
+ 
+      <figure class="shot">
+        <div class="frame">
+          <img src="images/image1.png" alt="LV-20P 3 Phase Voltage Measuring Board"
+               onerror="this.closest('.shot').classList.add('img-missing')">
+          <div class="placeholder">
+            <div class="icon"></div>
+            <div class="path">images/photo-1.jpg</div>
+          </div>
+        </div>
+        <figcaption class="caption"><span class="fig">FIG.01</span>LV-20P Analog Front KiCAD Design</figcaption>
+      </figure>
+ 
+      <figure class="shot">
+        <div class="frame">
+          <img src="images/image2.jpeg" alt="Project photo 2"
+               onerror="this.closest('.shot').classList.add('img-missing')">
+          <div class="placeholder">
+            <div class="icon"></div>
+            <div class="path">images/photo-2.jpg</div>
+          </div>
+        </div>
+        <figcaption class="caption"><span class="fig">FIG.02</span>MSPM0 Microcontroller Board KiCAD Design</figcaption>
+      </figure>
+ 
+      <figure class="shot">
+        <div class="frame">
+          <img src="images/image3.png" alt="Project photo 3"
+               onerror="this.closest('.shot').classList.add('img-missing')">
+          <div class="placeholder">
+            <div class="icon"></div>
+            <div class="path">images/photo-3.jpg</div>
+          </div>
+        </div>
+        <figcaption class="caption"><span class="fig">FIG.03</span>HalBach Array FEMM Simulation</figcaption>
+      </figure>
+ 
+      <figure class="shot">
+        <div class="frame">
+          <img src="images/image4.jpg" alt="Project photo 4"
+               onerror="this.closest('.shot').classList.add('img-missing')">
+          <div class="placeholder">
+            <div class="icon"></div>
+            <div class="path">images/photo-4.jpg</div>
+          </div>
+        </div>
+        <figcaption class="caption"><span class="fig">FIG.04</span>Custom 3s5p Li-Ion Battery Pack with BMS</figcaption>
+      </figure>
+ 
+      <figure class="shot">
+        <div class="frame">
+          <img src="images/image5.jpg" alt="Project photo 5"
+               onerror="this.closest('.shot').classList.add('img-missing')">
+          <div class="placeholder">
+            <div class="icon"></div>
+            <div class="path">images/photo-5.jpg</div>
+          </div>
+        </div>
+        <figcaption class="caption"><span class="fig">FIG.05</span>Inductance Measurnment</figcaption>
+      </figure>
+ 
+      <figure class="shot">
+        <div class="frame">
+          <img src="images/image6.jpg" alt="Project photo 6"
+               onerror="this.closest('.shot').classList.add('img-missing')">
+          <div class="placeholder">
+            <div class="icon"></div>
+            <div class="path">images/photo-6.jpg</div>
+          </div>
+        </div>
+        <figcaption class="caption"><span class="fig">FIG.06</span>Boost Converter Power Stage Design</figcaption>
+      </figure>
+ 
+    </div>
+  </div>
+</section>
+ 
+
 <!-- ============================================
      ABOUT
      ============================================ -->
@@ -440,25 +617,25 @@
     <div class="about-grid">
       <div>
         <p>
-          I'm a final-year electrical and electronics engineering student with a focus
-          on [analog circuit design / power electronics / embedded systems — edit this].
+          I'm a 4th-year electrical and electronics engineering student with a focus
+          on Power Electronics, Analog and Digital Electronics and  embedded systems.
           I like taking a problem from a schematic to a working, measured prototype,
           and I document the simulation and test data behind every build.
         </p>
         <p>
-          Outside of coursework, I work on personal projects involving [PCB design,
-          microcontroller firmware, SPICE simulation — edit this]. I'm currently
+          Outside of coursework, I work on personal projects involving PCB design,
+          microcontroller firmware, SPICE simulations Magnetics Simulations and much more. I'm currently
           looking for an internship where I can contribute to real hardware
           development and keep learning from engineers further along than me.
         </p>
       </div>
       <div class="specs">
-        <div class="row"><span>Location</span><span>City, Country</span></div>
+        <div class="row"><span>Location</span><span>Lagos, Nigeria</span></div>
         <div class="row"><span>Focus</span><span>Analog / Power / Embedded</span></div>
         <div class="row"><span>Status</span><span>Seeking internship</span></div>
-        <div class="row"><span>Tools</span><span>LTspice · Altium · MATLAB</span></div>
-        <div class="row"><span>Languages</span><span>C · Python · VHDL</span></div>
-        <div class="row"><span>Email</span><span>you@email.com</span></div>
+        <div class="row"><span>Tools</span><span>LTspice · KiCad · MATLAB/Octave · FEMM · FreeCAD</span></div>
+        <div class="row"><span>Languages</span><span>C/C++ · Python · Rust</span></div>
+        <div class="row"><span>Email</span><span>osaijeigbafen@gmail.com</span></div>
       </div>
     </div>
   </div>
@@ -481,12 +658,12 @@
           <tr><th>Desig.</th><th>Category</th><th>Skill / Tool</th><th>Proficiency</th></tr>
         </thead>
         <tbody>
-          <tr><td class="desig">R1</td><td class="comp">Circuit Simulation</td><td>LTspice, PSpice, Multisim</td><td>Proficient</td></tr>
-          <tr><td class="desig">R2</td><td class="comp">PCB Design</td><td>Altium Designer / KiCad</td><td>Proficient</td></tr>
-          <tr><td class="desig">R3</td><td class="comp">Embedded Systems</td><td>C, Arduino, STM32</td><td>Proficient</td></tr>
-          <tr><td class="desig">R4</td><td class="comp">Programming</td><td>Python, MATLAB</td><td>Proficient</td></tr>
-          <tr><td class="desig">R5</td><td class="comp">Digital Logic</td><td>VHDL / Verilog, FPGA</td><td>Familiar</td></tr>
-          <tr><td class="desig">R6</td><td class="comp">Power Electronics</td><td>Converters, motor drives</td><td>Familiar</td></tr>
+          <tr><td class="desig">R1</td><td class="comp">Circuit Simulation</td><td>LTspice</td><td>Proficient</td></tr>
+          <tr><td class="desig">R2</td><td class="comp">PCB Design</td><td>KiCad</td><td>Proficient</td></tr>
+          <tr><td class="desig">R3</td><td class="comp">Embedded Systems</td><td>C, Arduino, STM32, ESP32</td><td>Proficient</td></tr>
+          <tr><td class="desig">R4</td><td class="comp">Programming</td><td>Python, MATLAB/Octave</td><td>Proficient</td></tr>
+          <tr><td class="desig">R5</td><td class="comp">Digital Logic</td><td>Verilog</td><td>Familiar</td></tr>
+          <tr><td class="desig">R6</td><td class="comp">Power Electronics</td><td>Converters, motor drives, Inverters</td><td>Familiar</td></tr>
           <tr><td class="desig">R7</td><td class="comp">Lab Equipment</td><td>Oscilloscope, function gen., DMM</td><td>Proficient</td></tr>
         </tbody>
       </table>
@@ -509,66 +686,38 @@
 
       <article class="card">
         <div class="card-top">
-          <h3>Project Title One</h3>
+          <h3>LV-20P Analog Front End </h3>
           <span class="status">Built &amp; tested</span>
         </div>
         <p class="desc">
-          One or two sentences on what this is, what problem it solves, and
-          what makes it interesting — e.g. a switched-mode power supply
-          designed and validated against simulation.
+          An isolated high-voltage analog front end designed around the LV-20P voltage transducer
+          for safely interfacing ±500V signals with 3.3V microcontroller ADCs. The circuit performs
+          signal scaling, isolation, level shifting, and conditioning to produce a clean 0–3V
+          output suitable for embedded monitoring and control applications such as inverters, motor
+          drives, SMPS systems, and DC bus measurement. This project was developed as part of a
+          broader focus on power electronics, embedded systems, and high-voltage measurement
+          instrumentation.
         </p>
-        <div class="tagrow"><span>LTspice</span><span>Altium</span><span>Power Electronics</span></div>
+        <div class="tagrow"><span>LTspice</span><span>KiCAD</span><span>Power Electronics</span></div>
         <div class="links">
-          <a href="https://github.com/yourusername/project-one" target="_blank" rel="noopener">Repo</a>
-          <a href="#" target="_blank" rel="noopener">Write-up</a>
+          <a href="https://github.com/i-Sage/LV-20P_ANALOG_FRONT_END_SCHEMATIC.git" target="_blank" rel="noopener">Repo</a>
         </div>
       </article>
 
       <article class="card">
         <div class="card-top">
-          <h3>Project Title Two</h3>
-          <span class="status">In progress</span>
+          <h3>Halbach Simulations in FEMM</h3>
+          <span class="status">Simulated</span>
         </div>
         <p class="desc">
-          Short description — e.g. an STM32-based sensor node with custom PCB,
-          firmware in C, and a Python script for logging and plotting data.
+          This project presents a 2D magnetostatic simulation study conducted in FEMM to compare the spatial
+          flux density characteristics of a uniformly magnetized permanent magnet array versus a Halbach array
+          configuration. The objective is to quantify and visualize how field shaping impacts usable magnetic
+          flux at varying distances from the source.
         </p>
-        <div class="tagrow"><span>STM32</span><span>C</span><span>KiCad</span></div>
+        <div class="tagrow"><span>FEMM</span><span>FreeCAD</span><span>Magnetostatics</span></div>
         <div class="links">
-          <a href="https://github.com/yourusername/project-two" target="_blank" rel="noopener">Repo</a>
-          <a href="#" target="_blank" rel="noopener">Write-up</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <h3>Project Title Three</h3>
-          <span class="status">Simulation</span>
-        </div>
-        <p class="desc">
-          Short description — e.g. a MATLAB/Simulink model of a three-phase
-          motor controller, with simulated step response and tuning notes.
-        </p>
-        <div class="tagrow"><span>MATLAB</span><span>Simulink</span><span>Control Systems</span></div>
-        <div class="links">
-          <a href="https://github.com/yourusername/project-three" target="_blank" rel="noopener">Repo</a>
-          <a href="#" target="_blank" rel="noopener">Write-up</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-top">
-          <h3>Project Title Four</h3>
-          <span class="status">Built &amp; tested</span>
-        </div>
-        <p class="desc">
-          Short description — e.g. a digital logic project on FPGA, with
-          Verilog source, testbenches, and a short demo video.
-        </p>
-        <div class="tagrow"><span>Verilog</span><span>FPGA</span><span>Digital Design</span></div>
-        <div class="links">
-          <a href="https://github.com/yourusername/project-four" target="_blank" rel="noopener">Repo</a>
-          <a href="#" target="_blank" rel="noopener">Write-up</a>
+          <a href="https://github.com/i-Sage/The-HalBach-Array.git" target="_blank" rel="noopener">Repo</a>
         </div>
       </article>
 
@@ -590,15 +739,19 @@
     <div class="edu-item">
       <div>
         <h3>B.Sc. Electrical &amp; Electronics Engineering</h3>
-        <div class="school">Your University Name</div>
+        <div class="school">University of Lagos</div>
       </div>
-      <div class="when">2022 — 2026</div>
+      <div class="when">2021 — 2027</div>
     </div>
 
     <div class="edu-item">
       <div>
         <h3>Relevant coursework</h3>
-        <div class="school">Circuit Analysis · Power Systems · Embedded Systems · Control Theory · Signal Processing</div>
+        <div class="school">
+          Relevant Coursework: Power Electronics, Power Systems Analysis, Transmission Lines, Filters, Analog & Digital
+          Electronics, Control Systems, Signals & Systems, Embedded Programming, Digital Systems, Instrumentation and
+          Measurement
+        </div>
       </div>
       <div class="when">—</div>
     </div>
@@ -620,9 +773,9 @@
       <h2>Let's talk.</h2>
       <p>Looking for an EE/EEE intern? I'd like to hear about it.</p>
       <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:you@email.com">Email Me</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-primary" href="mailto:osaijeigbafen@gmail.com">Email Me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/osaije-lewis-igbafen-098b6a259" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/i-Sage" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </div>
